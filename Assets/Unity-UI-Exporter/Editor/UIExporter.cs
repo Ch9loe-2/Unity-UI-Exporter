@@ -5,6 +5,10 @@
 //    把当前打开场景里所有带 RectTransform 的 UI 物体，导出成一份格式化的 UILayout.json，
 //    可用于界面还原、布局比对、文档归档。
 //
+//  导出字段：
+//    name / type / anchoredPosition / sizeDelta / anchorMin / anchorMax / pivot / path
+//    锚点三件套（anchorMin、anchorMax、pivot）用于还原 stretch 锚点下"位置与尺寸"的真实含义。
+//
 //  用法：
 //    顶部菜单栏 → Tools → UI Exporter → Export Layout
 //    导出文件位于工程根目录（与 Assets 同级）的 UILayout.json
@@ -182,6 +186,9 @@ namespace UnityUIExporter.EditorTools
                     type = ResolveNodeType(rectTransform),
                     anchoredPosition = rectTransform.anchoredPosition,
                     sizeDelta = rectTransform.sizeDelta,
+                    anchorMin = rectTransform.anchorMin,
+                    anchorMax = rectTransform.anchorMax,
+                    pivot = rectTransform.pivot,
                     path = nodePath
                 });
 
@@ -297,11 +304,20 @@ namespace UnityUIExporter.EditorTools
         public string name;
         public string type;
 
-        // 相对锚点（anchor）的位置；注意 stretch 锚点下它表示的是"与锚框的偏差"，不是屏幕坐标
+        // 相对锚点的位置偏移；stretch 锚点下它是"与锚框的偏差"，需要配合 anchorMin/anchorMax 才能还原
         public Vector2 anchoredPosition;
 
-        // 宽高；stretch 锚点下同样是"相对锚框的差值"，不是最终渲染尺寸
+        // 宽高；stretch 锚点下是"相对锚框的差值"，等于 0 且锚框拉满时表示跟随父物体
         public Vector2 sizeDelta;
+
+        // 锚框左下角，归一化坐标：父物体左下角 (0,0)，右上角 (1,1)
+        public Vector2 anchorMin;
+
+        // 锚框右上角；与 anchorMin 相同 = 点锚点（固定位置），不同 = 拉伸锚点
+        public Vector2 anchorMax;
+
+        // 轴心点（自身坐标系下的归一化点），决定 anchoredPosition 与旋转、缩放的基准
+        public Vector2 pivot;
 
         // 层级路径，用来区分同名物体（比如一排全是 "Image"）
         public string path;
