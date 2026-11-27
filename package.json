@@ -1,0 +1,19 @@
+{
+  "name": "com.ch9loe.unityuiexporter",
+  "version": "0.1.0",
+  "displayName": "Unity UI Exporter",
+  "description": "Export every RectTransform in the current scene (name, type, anchoredPosition, sizeDelta) into a formatted UILayout.json at the project root. Useful for layout restore, UI diffing and documentation.",
+  "unity": "2022.3",
+  "keywords": [
+    "ui",
+    "editor",
+    "export",
+    "layout",
+    "json"
+  ],
+  "author": {
+    "name": "Ch9loe",
+    "url": "https://github.com/Ch9loe-2"
+  },
+  "documentationUrl": "https://github.com/Ch9loe-2/Unity-UI-Exporter"
+}
